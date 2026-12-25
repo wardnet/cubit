@@ -38,7 +38,7 @@ export function LineChart({ series, label }: { series: BenchSeries; label?: stri
     pts.map((p, i) => `${x(i)},${y(p.upper)}`).join(" ") +
     " " +
     pts
-      .map((p, i) => `${x(pts.length - 1 - i)},${y(pts[pts.length - 1 - i].lower)}`)
+      .map((_p, i) => `${x(pts.length - 1 - i)},${y(pts[pts.length - 1 - i].lower)}`)
       .join(" ");
 
   const last = pts[pts.length - 1];
