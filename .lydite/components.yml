@@ -1,0 +1,16 @@
+# What lydite builds, tests, scans and gates in wardnet/cubit.
+components:
+  - name: cubit
+    dir: .
+    runner: go-test
+    args: ["-race", "./..."]
+
+  # The dashboard's source. It has no test suite; ci-build.yml checks that the
+  # vendored bundle matches it.
+  - name: web
+    dir: web
+    lang: typescript
+
+# The dashboard bundle is built from web/, which is where it is scanned.
+excludes:
+  - internal/dashboard/assets/**

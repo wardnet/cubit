@@ -2,8 +2,8 @@
 #
 # gt created it once and will never modify or delete it again.
 #
-# The Go suite, moved from ci.yml verbatim, plus a coverage profile: this
-# repository had none, and gt's bulwark stage gates on one.
+# Builds, vets and formats the Go code and runs its suite. Coverage is measured
+# by lydite, which runs the suite itself.
 name: ci-test
 
 on:
@@ -32,10 +32,8 @@ jobs:
       - name: go vet
         run: go vet ./...
 
-      # -coverprofile so the bulwark stage has a report to read instead of
-      # running the suite a second time. The artifact below is what it reads.
       - name: go test
-        run: go test -race -coverprofile=coverage.out ./...
+        run: go test -race ./...
 
       - name: gofmt
         run: |
@@ -45,14 +43,3 @@ jobs:
             echo "$unformatted" >&2
             exit 1
           fi
-
-      # Named `gt-coverage` because that is the name gt's bulwark stage
-      # downloads. Renaming it silently sends bulwark back to running the suite
-      # itself, and .bulwark.yml here declares `report`, so it would instead
-      # exit on a report nothing produced.
-      - name: Upload coverage for the bulwark stage
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: gt-coverage
-          path: coverage.out
-          if-no-files-found: error
