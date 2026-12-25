@@ -27,6 +27,8 @@ other repositories run in their own CI. Nothing here is a hosted service. One co
   have the same owner. A third-party action or download must be pinned.
 - **Dependabot's minor and patch updates**, which merge unread as long as the waiting period and the passing
   checks stay. A major update needs a person.
+- **A dependency, once added**, in every job, its install scripts included, even where a job publishes or
+  signs. Adding one means vetting it.
 
 Trust in a party does not extend to the content of a change under review. That is untrusted whoever
 wrote it, and so are forks, issue text and anything fetched from the network.
