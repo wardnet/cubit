@@ -1,0 +1,7 @@
+{
+  "cubit": {
+    "above": 11,
+    "worst": 156,
+    "producer": "go 1.26.12"
+  }
+}

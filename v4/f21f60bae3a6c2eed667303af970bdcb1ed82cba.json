@@ -1,0 +1,7 @@
+{
+  "cubit": {
+    "covered": 226,
+    "total": 661,
+    "producer": "go 1.26.12"
+  }
+}
